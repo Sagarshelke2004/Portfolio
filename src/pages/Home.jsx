@@ -1,7 +1,13 @@
+import { useState } from "react";
+
 import { motion } from "framer-motion";
+
 import "./Home.css";
 
 export default function Home() {
+
+    const [menuOpen, setMenuOpen] = useState(false);
+
   const skills = [
     { name: "HTML", level: "Advanced" },
     { name: "CSS", level: "Advanced" },
@@ -21,23 +27,34 @@ export default function Home() {
 
   return (
     <>
-      {/* Navbar */}
-      <motion.nav
-        className="navbar"
-        initial={{ y: -60, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6 }}
-      >
-        <h2 className="logo">Portfolio</h2>
-        <ul className="nav-links">
-          <li> <a href="#home">Home</a></li>
-          <li> <a href="#about">About</a></li>
-          <li> <a href="#skills">Skills</a></li>
-          <li> <a href="#project">Project</a></li>
-          <li> <a href="#contact">Contact</a></li>
-        </ul>
-      </motion.nav>
 
+      {/* Navbar */}
+      
+      <motion.nav
+  className="navbar"
+  initial={{ y: -60, opacity: 0 }}
+  animate={{ y: 0, opacity: 1 }}
+  transition={{ duration: 0.6 }}
+>
+  <h2 className="logo">Portfolio</h2>
+
+  <ul className={`nav-links ${menuOpen ? "open" : ""}`}>
+    <li><a href="#home" onClick={() => setMenuOpen(false)}>Home</a></li>
+    <li><a href="#about" onClick={() => setMenuOpen(false)}>About</a></li>
+    <li><a href="#skills" onClick={() => setMenuOpen(false)}>Skills</a></li>
+    <li><a href="#project" onClick={() => setMenuOpen(false)}>Project</a></li>
+    <li><a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a></li>
+  </ul>
+
+  {/* ☰ Hamburger */}
+  <button
+    className="menu"
+    onClick={() => setMenuOpen(prev => !prev)}
+    aria-label="Toggle menu"
+  >
+    ☰
+  </button>
+</motion.nav>
       {/* Hero Section */}
       <section className="container" id="home">
         <motion.h1
